@@ -29,7 +29,10 @@ final class CaptureSessionManager {
   /// On iOS 18+ with voip background mode, this allows the camera to continue
   /// capturing when the app enters PiP or slides over another app.
   private func configureMultitaskingCameraAccess() {
-    let options = WebRTCModuleOptions.sharedInstance()
+    guard let options = ECKTWebRTCModuleOptionsSharedInstance() else {
+      Log.call.warning("WebRTC module options unavailable, skipping multitasking camera access")
+      return
+    }
     options.enableMultitaskingCameraAccess = true
     Log.call.debug("Enabled multitasking camera access for WebRTC")
   }
