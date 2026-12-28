@@ -12,8 +12,12 @@ WebRTC builds don't all use the same class names. LiveKit's (the `LiveKitWebRTC`
 `LKRTCAudioSession`. The WebRTC classes are therefore declared as protocols, and the inline
 functions in these headers look the class up at runtime, `LK`-prefixed name first. Don't declare
 them as `@interface`: that makes the pod reference one specific class name at link time, which
-fails to link against builds that use the other name. `WebRTCModuleOptions` comes from
-react-native-webrtc itself, which every fork names the same, so it stays an `@interface`.
+fails to link against builds that use the other name.
+
+`WebRTCModuleOptions` comes from react-native-webrtc itself. Starting in 150.2.0, LiveKit
+prefixes those classes with `LKRN`, so the camera configuration looks up
+`LKRNWebRTCModuleOptions` first and falls back to `WebRTCModuleOptions` for older releases
+and upstream.
 
 Swift files import the module with `@_implementationOnly import`, which keeps it out of the
 compiled `ExpoCallKitTelecom` module, so the app target never has to find these headers.

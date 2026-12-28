@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import type { ExpoConfig } from "expo/config";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -7,6 +8,12 @@ const BUNDLE_ID = process.env.BUNDLE_ID || "com.example.expocallkittelecom";
 const GOOGLE_SERVICES_FILE = process.env.GOOGLE_SERVICES_FILE || "./google-services.json";
 // Firebase is optional: without the file the app builds and runs, minus FCM VoIP push.
 const hasGoogleServicesFile = existsSync(join(__dirname, GOOGLE_SERVICES_FILE));
+
+// LiveKit 150.2.0 requires LiveKitWebRTC 150.7871.04, which is missing from CocoaPods
+// trunk. Use the release's podspec only for this version. The upstream canary removes LiveKit.
+const liveKitPackage = join(__dirname, "node_modules/@livekit/react-native-webrtc/package.json");
+const needsLiveKitPodspec =
+  existsSync(liveKitPackage) && require(liveKitPackage).version === "150.2.0";
 
 const config: ExpoConfig = {
   name: "CallKit Tel",
@@ -44,7 +51,18 @@ const config: ExpoConfig = {
     [
       "expo-build-properties",
       {
-        ios: { deploymentTarget: "16.4" },
+        ios: {
+          deploymentTarget: "16.4",
+          extraPods: needsLiveKitPodspec
+            ? [
+                {
+                  name: "LiveKitWebRTC",
+                  podspec:
+                    "https://raw.githubusercontent.com/livekit/webrtc-xcframework/f843fb1c12017bd17fde38e7293649c204548467/LiveKitWebRTC.podspec",
+                },
+              ]
+            : [],
+        },
         android: { minSdkVersion: 26 },
       },
     ],

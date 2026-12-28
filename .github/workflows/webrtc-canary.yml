@@ -4,9 +4,14 @@ name: WebRTC canary
 # so a breaking WebRTC release (like LiveKit's LK class prefix in 144.2.0) shows up before a user
 # reports it. ci.yml only builds the lockfile's version.
 on:
-  # Also on changes to this file, so edits are checked before they merge.
+  # Check both forks before merging changes to the WebRTC bridge or example pod setup.
   pull_request:
-    paths: [".github/workflows/webrtc-canary.yml"]
+    paths:
+      - .github/workflows/webrtc-canary.yml
+      - ios/WebRTCHeaders/**
+      - ios/Managers/CaptureSessionManager.swift
+      - ios/Managers/AudioManager.swift
+      - example/client/app.config.ts
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:

@@ -9,11 +9,11 @@
     "android": "bun run prebuild:plugin && expo run:android",
     "ios": "bun run prebuild:plugin && expo run:ios",
     "build:android": "bun run prebuild:plugin && expo prebuild --platform android && cd android && ./gradlew assembleDebug -PreactNativeArchitectures=x86_64",
-    "build:ios": "bun run prebuild:plugin && expo prebuild --platform ios && xcodebuild -quiet -workspace ios/CallKitTel.xcworkspace -scheme CallKitTel -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build && test -d ios/build/Build/Products/Debug-iphonesimulator/CallKitTel.app && echo '✓ iOS build succeeded: ios/build/Build/Products/Debug-iphonesimulator/CallKitTel.app'",
+    "build:ios": "bun run prebuild:plugin && expo prebuild --platform ios --no-install && (cd ios && pod install) && xcodebuild -quiet -workspace ios/CallKitTel.xcworkspace -scheme CallKitTel -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build && test -d ios/build/Build/Products/Debug-iphonesimulator/CallKitTel.app && echo '✓ iOS build succeeded: ios/build/Build/Products/Debug-iphonesimulator/CallKitTel.app'",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@livekit/react-native-webrtc": "^150.1.0",
+    "@livekit/react-native-webrtc": "^150.2.0",
     "expo": "^58.0.20",
     "expo-build-properties": "~58.0.11",
     "expo-crypto": "~58.0.7",

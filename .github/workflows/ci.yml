@@ -48,6 +48,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: xcodebuild -version
+      # A direct reference to either fork's class name breaks the other fork (#72).
+      # Link without WebRTC first so this regression is visible even if pod install fails.
+      - name: Link the camera bridge without a WebRTC pod
+        run: |
+          xcrun --sdk iphonesimulator swiftc -target arm64-apple-ios16.4-simulator \
+            -emit-library -I ios/WebRTCHeaders \
+            ios/ExpoCallKitTelecomLogger.swift ios/Managers/CaptureSessionManager.swift \
+            -o "$RUNNER_TEMP/libCaptureSession.dylib"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
